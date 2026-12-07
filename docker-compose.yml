@@ -1,0 +1,58 @@
+services:
+  amf:
+    build: ./amf
+    container_name: 5g-amf
+    ports:
+      - "8001:8000"
+    environment:
+      - AUSF_URL=http://ausf:8000
+      - SMF_URL=http://smf:8000
+    volumes:
+      - ./amf:/app
+    command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+    depends_on:
+      - ausf
+      - smf
+    networks:
+      - 5g_core_net
+
+  ausf:
+    build: ./ausf
+    container_name: 5g-ausf
+    ports:
+      - "8002:8000"
+    volumes:
+      - ./ausf:/app
+    command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+    networks:
+      - 5g_core_net
+
+  smf:
+    build: ./smf
+    container_name: 5g-smf
+    ports:
+      - "8003:8000"
+    environment:
+      - UPF_URL=http://upf:8000
+    volumes:
+      - ./smf:/app
+    command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+    depends_on:
+      - upf
+    networks:
+      - 5g_core_net
+
+  upf:
+    build: ./upf
+    container_name: 5g-upf
+    ports:
+      - "8004:8000"
+    volumes:
+      - ./upf:/app
+    command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+    networks:
+      - 5g_core_net
+
+networks:
+  5g_core_net:
+    driver: bridge
