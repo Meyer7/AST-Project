@@ -1,4 +1,1 @@
 requests
-
-вставьте вот эту дичь в терминал
-uv run --with requests AST-Project/ue/ue.py
