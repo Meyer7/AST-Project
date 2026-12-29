@@ -23,7 +23,8 @@ services:
       - "8002:8000"
     volumes:
       - ./ausf:/app
-    command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+    # /authenticate carries the SIM key in the query string.
+    command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload --no-access-log
     networks:
       - 5g_core_net
 
